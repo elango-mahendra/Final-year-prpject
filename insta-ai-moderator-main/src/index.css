@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 340 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 210 100% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 210 100% 56%;
+
+    --radius: 0.5rem;
+
+    --heart-red: 0 100% 50%;
+    --instagram-blue: 210 100% 56%;
+    --instagram-gradient-start: 37 90% 57%;
+    --instagram-gradient-mid: 350 80% 52%;
+    --instagram-gradient-end: 280 70% 45%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 210 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-instagram {
+    font-family: 'Grand Hotel', cursive;
+  }
+
+  .story-gradient-ring {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    padding: 2.5px;
+    border-radius: 9999px;
+  }
+
+  .story-gradient-ring-viewed {
+    background: hsl(var(--muted));
+    padding: 2.5px;
+    border-radius: 9999px;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel-snap {
+    scroll-snap-type: y mandatory;
+    scroll-snap-align: start;
+  }
+
+  .iframe-container {
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(0 0% 5%);
+    overflow: hidden;
+  }
+
+  .iframe-titlebar {
+    background: hsl(0 0% 12%);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .iframe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .double-tap-heart {
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+  }
+}
